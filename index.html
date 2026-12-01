@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noël en Tanzanie</title>
+<meta name="description" content="Un calendrier de l'avent, un compte à rebours et nos listes, pour Maman.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦒</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Filtre "trait au crayon" appliqué à tous les dessins -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="crayon">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+  </filter>
+  <filter id="papier">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="g"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+</svg>
+
+<header class="entete">
+  <svg class="doodle soleil" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="20"/>
+    <path d="M50 12v14M50 74v14M12 50h14M74 50h14M23 23l10 10M67 67l10 10M77 23L67 33M33 67L23 77"/>
+  </svg>
+  <p class="surtitre">Pour <span data-maman>Maman</span>, de la part de <span data-enfants>tes deux garçons</span></p>
+  <h1>Noël en <span class="surligne">Tanzanie</span></h1>
+  <svg class="doodle paysage" viewBox="0 0 600 120" aria-hidden="true">
+    <path class="sol" d="M0 110 C80 104 160 112 240 106 S420 112 600 106"/>
+    <path class="kili" d="M150 108 L250 30 Q262 22 274 30 L380 108"/>
+    <path class="neige" d="M232 44 L250 30 Q262 22 274 30 L292 44 L280 40 L268 48 L256 40 L244 47 Z"/>
+    <path class="baobab" d="M470 108 C475 90 474 70 470 58 M490 108 C486 90 487 70 492 58 M470 58 C455 52 448 44 446 38 M470 58 C470 46 478 40 481 36 M492 58 C500 48 510 46 516 40 M446 38 C460 30 500 28 516 40"/>
+    <g class="girafe">
+      <path d="M60 108 L62 86 M74 108 L74 86 M88 108 L88 86 M100 108 L98 86 M58 86 C58 76 100 74 102 86 Z M98 80 L118 36 M112 36 L126 36 L126 44 L116 44"/>
+      <circle cx="74" cy="80" r="2.5"/><circle cx="88" cy="81" r="2.5"/><circle cx="108" cy="60" r="2"/>
+      <path d="M116 36 L114 30 M121 36 L121 30"/>
+    </g>
+  </svg>
+</header>
+
+<nav class="onglets" role="tablist">
+  <button role="tab" data-onglet="calendrier" aria-selected="true">Le calendrier</button>
+  <button role="tab" data-onglet="decompte">Le compte à rebours</button>
+  <button role="tab" data-onglet="pratique">Les listes</button>
+</nav>
+
+<main>
+  <!-- CALENDRIER -->
+  <section id="calendrier" class="panneau" role="tabpanel">
+    <p class="intro">Une case s'ouvre chaque jour. Pas de triche&nbsp;!</p>
+    <div class="grille" id="grille"></div>
+  </section>
+
+  <!-- COMPTE À REBOURS -->
+  <section id="decompte" class="panneau" role="tabpanel" hidden>
+    <div class="billet">
+      <svg class="doodle avion" viewBox="0 0 120 60" aria-hidden="true">
+        <path d="M10 40 C40 38 60 30 100 18 C110 15 116 20 108 25 L60 44 L30 50 Z M60 30 L44 10 L54 10 L76 26 M40 44 L30 56 L38 56 L54 46"/>
+        <path class="pointilles" d="M-60 52 C-30 50 -10 48 8 42"/>
+      </svg>
+      <p class="trajet"><span data-de>Paris</span> <span class="fleche">→</span> <span data-vers>Dar es Salaam</span></p>
+      <p class="petit" data-infovol></p>
+      <div class="horloge" id="horloge">
+        <div><b data-j>0</b><span>jours</span></div>
+        <div><b data-h>0</b><span>heures</span></div>
+        <div><b data-m>0</b><span>minutes</span></div>
+        <div><b data-s>0</b><span>secondes</span></div>
+      </div>
+    </div>
+    <h2>En gros, il reste…</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <!-- PRATIQUE -->
+  <section id="pratique" class="panneau" role="tabpanel" hidden>
+    <div class="listes">
+      <div class="liste carnet" data-liste="courses">
+        <h2>À acheter et ramener</h2>
+        <p class="petit">Ce que Maman veut qu'on lui ramène de France.</p>
+        <ul></ul>
+        <form><input placeholder="Ajouter un truc…" aria-label="Ajouter un truc à ramener" maxlength="120"><button>+</button></form>
+      </div>
+      <div class="liste carnet" data-liste="cadeaux">
+        <h2>Idées cadeaux</h2>
+        <p class="petit">Pour Noël, pour nous, pour qui tu veux.</p>
+        <ul></ul>
+        <form><input placeholder="Une idée…" aria-label="Ajouter une idée cadeau" maxlength="120"><button>+</button></form>
+      </div>
+    </div>
+    <p class="petit centre" id="etat-sync"></p>
+  </section>
+</main>
+
+<!-- Fenêtre d'une case ouverte -->
+<dialog id="fenetre">
+  <button class="fermer" aria-label="Fermer">×</button>
+  <p class="jour" id="f-jour"></p>
+  <h3 id="f-titre"></h3>
+  <div id="f-corps"></div>
+  <p class="signature" id="f-de"></p>
+</dialog>
+
+<div id="anim" aria-hidden="true"></div>
+
+<footer>fait main, avec beaucoup d'amour ♥</footer>
+
+<script src="config.js"></script>
+<script src="contenu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
