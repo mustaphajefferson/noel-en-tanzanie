@@ -38,11 +38,20 @@
       <div class="hero-soleil" id="hero-soleil"></div>
       <div class="hero-palmier" id="hero-palmier"></div>
       <div class="hero-palmier petit" id="hero-palmier-2"></div>
+      <div class="badge" id="badge"></div>
+      <div class="sticker st-hibiscus" id="st-hibiscus"></div>
+      <div class="sticker st-etoile1" data-etoile></div>
+      <div class="sticker st-etoile2" data-etoile></div>
     </div>
     <h1><em>Noël</em> sous les palmiers</h1>
     <p class="hero-sous">Un timbre par jour jusqu'à ce qu'on soit là.</p>
-    <a class="pastille" href="#calendrier"><span data-jrestant>J-19</span> · ouvrir le calendrier ↓</a>
+    <div class="cta">
+      <a class="pastille" href="#calendrier"><span data-jrestant>J-19</span> · ouvrir le calendrier ↓</a>
+      <p class="note-pinceau">on arrive !<svg viewBox="0 0 80 40" aria-hidden="true"><path d="M76 6 C 60 30, 30 34, 6 22 M6 22 l10 -2 M6 22 l6 8"/></svg></p>
+    </div>
   </header>
+
+  <div class="ruban"><div class="ruban-piste" id="ruban"></div></div>
 
   <section id="calendrier" class="section">
     <div class="titre-section">
@@ -53,11 +62,69 @@
     <div class="planche" id="planche"></div>
   </section>
 
+  <div class="guirlande" id="guirlande-1"></div>
+
+  <section id="entre-nous" class="section">
+    <div class="titre-section">
+      <span class="mono">N°2</span>
+      <h2>Entre nous</h2>
+      <p>Deux fuseaux, une seule famille.</p>
+    </div>
+    <div class="horloges">
+      <div class="horloge-carte">
+        <p class="mono">Chez nous</p>
+        <div class="cadran" id="cadran-paris"></div>
+        <p class="ville">Paris</p>
+        <p class="heure mono" id="heure-paris"></p>
+      </div>
+      <div class="decalage">
+        <span class="mono" id="decalage">+2 h</span>
+        <svg viewBox="0 0 120 30" aria-hidden="true"><path d="M4 15 q 14 -12 28 0 t 28 0 t 28 0 t 28 0"/></svg>
+      </div>
+      <div class="horloge-carte bleu">
+        <p class="mono">Chez toi</p>
+        <div class="cadran" id="cadran-dar"></div>
+        <p class="ville">Dar es Salaam</p>
+        <p class="heure mono" id="heure-dar"></p>
+      </div>
+    </div>
+
+    <h3 class="sous-titre">Petit lexique</h3>
+    <p class="aide">Pour réviser avant d'atterrir. Touche une carte pour la retourner.</p>
+    <div class="lexique" id="lexique"></div>
+  </section>
+
   <div class="frise" id="frise-1"></div>
+
+  <section id="carte" class="section">
+    <div class="titre-section">
+      <span class="mono">N°3</span>
+      <h2>Carte postale</h2>
+      <p>Envoyée de loin, mais plus pour longtemps.</p>
+    </div>
+    <div class="carte-postale">
+      <div class="cp-recto"><canvas id="pointilles" width="900" height="600" aria-label="Plage de Zanzibar dessinée en pointillés"></canvas><span class="mono cp-legende">Zanzibar · Tanzania</span></div>
+      <div class="cp-verso">
+        <div class="cp-texte">
+          <p class="cp-message" id="cp-message"></p>
+          <p class="cp-signe" data-signature></p>
+        </div>
+        <div class="cp-adresse">
+          <div class="cp-timbre" id="cp-timbre"></div>
+          <div class="cp-cachet mono"><span>Paris</span><span>déc. 2026</span></div>
+          <p class="cp-ligne"><span data-maman>Maman</span></p>
+          <p class="cp-ligne">Dar es Salaam</p>
+          <p class="cp-ligne">Tanzanie</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="guirlande" id="guirlande-2"></div>
 
   <section id="depart" class="section">
     <div class="titre-section">
-      <span class="mono">N°2</span>
+      <span class="mono">N°4</span>
       <h2>Le départ</h2>
       <p>Le compte à rebours, la valise, et les idées cadeaux.</p>
     </div>
@@ -66,6 +133,14 @@
       <div class="billet-g">
         <p class="mono petit-titre">Carte d'embarquement</p>
         <p class="trajet"><span data-de>Paris</span><svg class="avion" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 14h40l14-8M30 14l-8 9M30 14l-8-12"/></svg><span data-vers>Dar es Salaam</span></p>
+        <div class="trajet-carte">
+          <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+            <path id="arc-vol" d="M20 100 C 160 -10, 440 -10, 580 100"/>
+            <circle cx="20" cy="100" r="6"/><circle cx="580" cy="100" r="6"/>
+          </svg>
+          <svg class="avion-mobile" id="avion-mobile" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 l3 13 13 7 v3 l-13 -3 -1 9 5 4 v2 l-7 -2 -7 2 v-2 l5 -4 -1 -9 -13 3 v-3 l13 -7z"/></svg>
+          <p class="mono progression" id="progression"></p>
+        </div>
         <div class="horloge" id="horloge">
           <div><b data-j>0</b><span class="mono">jours</span></div>
           <div><b data-h>0</b><span class="mono">heures</span></div>
@@ -90,7 +165,7 @@
     <div class="valises" id="valises"></div>
 
     <h3 class="sous-titre">Idées cadeaux</h3>
-    <p class="aide">Les idées pour toi sont cachées. Pas de spoiler.</p>
+    <p class="aide">Chacun note ses idées pour les autres.</p>
     <div class="cadeaux" id="cadeaux"></div>
     <p class="etat mono" id="etat-sync"></p>
   </section>
@@ -112,8 +187,10 @@
 </div>
 
 <footer>
+  <div class="trio" id="trio"></div>
   <div class="frise" id="frise-2"></div>
   <p>Fait à la main, avec beaucoup d'amour.</p>
+  <p class="mono">Krismasi Njema · Joyeux Noël · <span data-annee>2026</span></p>
 </footer>
 
 <div id="anim" aria-hidden="true"></div>
@@ -123,5 +200,6 @@
 <script src="dessins.js"></script>
 <script src="stockage.js"></script>
 <script src="app.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

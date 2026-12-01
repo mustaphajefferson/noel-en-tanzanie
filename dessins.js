@@ -8,72 +8,86 @@ window.DESSINS = (() => {
   const graine = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const f = (n) => n.toFixed(1);
 
-  // ---------- une palme ----------
-  function palme(rnd, ang, L, droop, densite = 19) {
-    const pts = [];
-    for (let i = 0; i <= 20; i++) {
-      const t = i / 20;
-      pts.push([Math.cos(ang) * L * t, Math.sin(ang) * L * t + droop * L * t * t]);
+  // ---------- une palme (forme pleine, coup de pinceau) ----------
+  // a : direction de départ ; L : longueur ; chute : combien la pointe retombe
+  function palme(rnd, a, L, chute) {
+    const P0 = [0, 0];
+    const P1 = [Math.cos(a) * L * 0.55, Math.sin(a) * L * 0.55 - L * 0.22];
+    const P2 = [Math.cos(a) * L * 0.95, Math.sin(a) * L * 0.95 + L * chute];
+    const pt = (t) => [
+      (1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0],
+      (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1],
+    ];
+    // nervure : forme effilée pleine
+    const n = 24, g = [], d = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, [x, y] = pt(t), [x2, y2] = pt(Math.min(1, t + 0.01));
+      const ta = Math.atan2(y2 - y, x2 - x), w = 4.2 * (1 - t) + 0.6;
+      g.push([x + Math.cos(ta - Math.PI / 2) * w, y + Math.sin(ta - Math.PI / 2) * w]);
+      d.push([x + Math.cos(ta + Math.PI / 2) * w, y + Math.sin(ta + Math.PI / 2) * w]);
     }
-    const spine = "M" + pts.map(p => f(p[0]) + " " + f(p[1])).join(" L");
+    const nervure = "M" + [...g, ...d.reverse()].map(p => f(p[0]) + " " + f(p[1])).join(" L") + "Z";
+    // folioles : petites lames pleines, pendantes, plus longues au milieu
     let folioles = "";
-    for (let i = 2; i < densite; i++) {
-      const t = i / densite;
-      const k = Math.min(19, Math.floor(t * 20));
-      const [x, y] = pts[k], [x2, y2] = pts[k + 1];
+    const nb = 22;
+    for (let i = 2; i <= nb; i++) {
+      const t = i / nb, [x, y] = pt(t), [x2, y2] = pt(Math.min(1, t + 0.02));
       const ta = Math.atan2(y2 - y, x2 - x);
-      const len = L * 0.3 * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (0.75 + rnd() * 0.5) + 4;
+      const lg = L * (0.07 + 0.3 * Math.sin(Math.PI * Math.min(1, t * 1.05)) ** 0.8) * (0.85 + rnd() * 0.3);
       for (const cote of [-1, 1]) {
-        const a = ta + cote * (0.95 - 0.45 * t) + (rnd() - 0.5) * 0.3;
-        const ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len + len * 0.28;
-        const cx = x + Math.cos(a) * len * 0.5, cy = y + Math.sin(a) * len * 0.5 + len * 0.05;
-        folioles += `M${f(x)} ${f(y)} Q${f(cx)} ${f(cy)} ${f(ex)} ${f(ey)}`;
+        // les folioles partent vers l'avant et retombent avec la gravité
+        let ang = ta + cote * (0.62 + rnd() * 0.18);
+        let ex = x + Math.cos(ang) * lg, ey = y + Math.sin(ang) * lg;
+        ey += lg * 0.55; ex += Math.cos(ta) * lg * 0.25;
+        const mx = x + (ex - x) * 0.45 + Math.cos(ta) * lg * 0.08, my = y + (ey - y) * 0.45 - lg * 0.12;
+        const w = 2.6 + 1.6 * (1 - t);
+        const nx = Math.cos(ta) * w, ny = Math.sin(ta) * w;
+        folioles += `M${f(x - nx)} ${f(y - ny)} Q${f(mx - nx * 0.6)} ${f(my - ny * 0.6)} ${f(ex)} ${f(ey)} Q${f(mx + nx * 0.8)} ${f(my + ny * 0.8)} ${f(x + nx)} ${f(y + ny)}Z`;
       }
     }
-    return { spine, folioles };
+    return { nervure, folioles };
   }
 
   // ---------- palmier complet ----------
-  // anime: chaque palme reçoit une classe pour se balancer en CSS
-  function palmier({ graine: s = 3, hauteur = 520, penche = 40, palmes = 11, taille = 1, anime = true } = {}) {
+  function palmier({ graine: s = 3, hauteur = 520, penche = 40, taille = 1, anime = true } = {}) {
     const rnd = graine(s);
-    const W = 600, H = 700, bx = 300, by = 680;
+    const W = 600, H = 700, bx = 300, by = 690;
     const cx = bx + penche, cy = by - hauteur;
-    // tronc : deux bords courbes + anneaux
-    const c1x = bx - 10 + penche * 0.1, c1y = by - hauteur * 0.5;
-    let tronc = "";
+    const c1x = bx - penche * 0.35, c1y = by - hauteur * 0.55;
     const anneaux = [];
-    for (let i = 0; i <= 26; i++) {
-      const t = i / 26;
-      const x = (1 - t) ** 2 * bx + 2 * (1 - t) * t * c1x + t * t * cx;
-      const y = (1 - t) ** 2 * by + 2 * (1 - t) * t * c1y + t * t * cy;
-      const w = 16 - 8 * t;
-      anneaux.push([x, y, w]);
+    for (let i = 0; i <= 30; i++) {
+      const t = i / 30;
+      anneaux.push([
+        (1 - t) ** 2 * bx + 2 * (1 - t) * t * c1x + t * t * cx,
+        (1 - t) ** 2 * by + 2 * (1 - t) * t * c1y + t * t * cy,
+        15 - 7 * t + (i === 0 ? 4 : 0),
+      ]);
     }
     const gauche = anneaux.map(([x, y, w]) => `${f(x - w)} ${f(y)}`).join(" L");
     const droite = anneaux.slice().reverse().map(([x, y, w]) => `${f(x + w)} ${f(y)}`).join(" L");
-    tronc = `<path class="tronc" d="M${gauche} L${droite} Z"/>`;
+    const tronc = `<path class="tronc" d="M${gauche} L${droite} Z"/>`;
     let marques = "";
     anneaux.forEach(([x, y, w], i) => {
-      if (i % 1 === 0 && i < 25) marques += `M${f(x - w + 2)} ${f(y + 1 + rnd() * 2)} Q${f(x)} ${f(y + 4)} ${f(x + w * (0.2 + rnd() * 0.5))} ${f(y + 1)}`;
+      if (i > 0 && i < 29) marques += `M${f(x - w + 1.5)} ${f(y)} q${f(w * 0.6)} ${f(3 + rnd() * 2)} ${f(w * (0.9 + rnd() * 0.6))} ${f(-1 + rnd() * 2)}`;
     });
+    // couronne : palmes réparties en éventail, les basses retombent fort
+    const angles = [-178, -150, -122, -98, -78, -55, -28, -2, 155, 30];
+    const chutes =  [0.55, 0.42, 0.3, 0.18, 0.18, 0.3, 0.42, 0.55, 0.85, 0.85];
     let crown = "";
-    for (let i = 0; i < palmes; i++) {
-      const base = -Math.PI / 2 + (i / (palmes - 1) - 0.5) * Math.PI * 1.45 + (rnd() - 0.5) * 0.3;
-      const L = (165 + rnd() * 85) * taille * (1 - Math.abs(Math.sin(base + Math.PI / 2)) * 0.1);
-      const droop = 0.12 + rnd() * 0.3 + Math.abs(Math.cos(base)) * 0.45;
-      const { spine, folioles } = palme(rnd, base, L, droop);
-      const del = (rnd() * -4).toFixed(2), dur = (3.5 + rnd() * 2.5).toFixed(2);
-      crown += `<g class="${anime ? "palme" : ""}" style="animation-delay:${del}s;animation-duration:${dur}s">
-        <path class="foliole" d="${folioles}"/><path class="nervure" d="${spine}"/></g>`;
-    }
-    // noix de coco
-    const coco = [[-8, 10], [7, 12], [0, 18]].map(([dx, dy]) => `<circle class="coco" cx="${cx + dx}" cy="${cy + dy}" r="8"/>`).join("");
+    angles.forEach((deg, i) => {
+      const a = (deg + (rnd() - 0.5) * 8) * Math.PI / 180;
+      const L = (i >= 8 ? 150 : 175 + rnd() * 50) * taille;
+      const { nervure, folioles } = palme(rnd, a, L, chutes[i] + (rnd() - 0.5) * 0.1);
+      const del = (rnd() * -5).toFixed(2), dur = (4 + rnd() * 2.5).toFixed(2);
+      crown += `<g class="${anime ? "palme" : ""}" style="animation-delay:${del}s;animation-duration:${dur}s"><path class="foliole" d="${folioles}"/><path class="nervure" d="${nervure}"/></g>`;
+    });
+    // les palmes basses (index 8 et 9) sont dessinées en premier, derrière
+    const coco = [[-9, 12], [8, 13], [-1, 21]].map(([dx, dy]) => `<circle class="coco" cx="${f(cx + dx)}" cy="${f(cy + dy)}" r="9"/>`).join("");
     return `<svg class="palmier" viewBox="0 0 ${W} ${H}" xmlns="${NS}" aria-hidden="true">
       <g filter="url(#encre)">
         ${tronc}<path class="anneau" d="${marques}"/>
         <g class="couronne" style="transform-origin:${cx}px ${cy}px">
-          <g transform="translate(${cx} ${cy})">${crown}</g>${coco}
+          <g transform="translate(${f(cx)} ${f(cy)})">${crown}</g>${coco}
         </g>
       </g></svg>`;
   }

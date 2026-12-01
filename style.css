@@ -15,10 +15,10 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0; background: var(--creme); color: var(--encre);
-  font-family: var(--sans); font-size: 17px; line-height: 1.55; overflow-x: hidden;
+  font-family: var(--sans); font-size: 17px; line-height: 1.55; overflow-x: clip;
 }
 a { color: inherit; }
 .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
@@ -33,8 +33,8 @@ a { color: inherit; }
 /* ---------- dessins ---------- */
 .palmier .tronc, .palmier .coco { fill: var(--bleu); }
 .palmier .anneau { fill: none; stroke: var(--creme); stroke-width: 1.6; stroke-linecap: round; opacity: .8; }
-.palmier .nervure { fill: none; stroke: var(--bleu); stroke-width: 5; stroke-linecap: round; }
-.palmier .foliole { fill: none; stroke: var(--bleu); stroke-width: 3.4; stroke-linecap: round; }
+.palmier .nervure { fill: var(--bleu); }
+.palmier .foliole { fill: var(--bleu); }
 .palme { transform-origin: 0 0; animation: balance 5s ease-in-out infinite alternate; }
 .couronne { animation: couronne 7s ease-in-out infinite alternate; }
 @keyframes balance { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg) scale(1.02); } }
@@ -98,7 +98,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size:
 .timbre-motif { position: absolute; inset: 14% 8% 22%; display: flex; align-items: center; justify-content: center; opacity: .28; }
 .timbre-motif svg { width: 100%; height: 100%; }
 .timbre-motif .plein, .timbre-motif .tronc, .timbre-motif .coco, .timbre-motif circle { fill: var(--sur); }
-.timbre-motif .nervure, .timbre-motif .foliole { stroke: var(--sur); }
+.timbre-motif .nervure, .timbre-motif .foliole { fill: var(--sur); }
 .timbre-motif .creux, .timbre-motif .anneau { fill: var(--fond); stroke: var(--fond); }
 .timbre-num { position: relative; font-family: var(--serif); font-size: clamp(40px, 6vw, 62px); line-height: 1; margin-top: auto; }
 .timbre-mois { margin-top: auto; }
@@ -281,4 +281,156 @@ footer p { font-family: var(--pinceau); font-size: 26px; color: var(--bleu); mar
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* =====================================================
+   ÉLÉMENTS EN PLUS
+   ===================================================== */
+
+/* cachet tournant + stickers autour du palmier */
+.badge { position: absolute; right: -16%; bottom: 4%; width: 34%; z-index: 3; }
+.badge svg { width: 100%; display: block; overflow: visible; }
+.badge-rot { transform-origin: 100px 100px; animation: tourne 26s linear infinite; }
+.badge text { font-family: var(--mono); font-size: 15px; letter-spacing: .12em; fill: var(--bleu); }
+.badge-bord { fill: none; stroke: var(--bleu); stroke-width: 1.5; }
+.badge .badge-fond { fill: var(--creme); }
+.badge .plein { fill: var(--corail); }
+.sticker { position: absolute; z-index: 3; }
+.sticker svg { width: 100%; display: block; }
+.st-hibiscus { left: -15%; bottom: 30%; width: 22%; transform: rotate(-16deg); animation: flotte 6s ease-in-out infinite; }
+.st-hibiscus .plein, .st-hibiscus circle { fill: var(--corail); }
+.st-etoile1 { right: -6%; top: 36%; width: 7%; animation: scintille 3s ease-in-out infinite; }
+.st-etoile2 { left: 4%; top: 2%; width: 5%; animation: scintille 3s 1.4s ease-in-out infinite; }
+.st-etoile1 .plein { fill: var(--corail); }
+@keyframes flotte { 50% { transform: rotate(-8deg) translateY(-8px); } }
+@keyframes scintille { 50% { transform: scale(.55) rotate(45deg); opacity: .6; } }
+
+.cta { position: relative; display: inline-block; }
+.note-pinceau { position: absolute; left: calc(100% + 26px); top: -46px; margin: 0; font-family: var(--pinceau); font-size: 34px; color: var(--corail); white-space: nowrap; transform: rotate(-8deg); }
+.note-pinceau svg { position: absolute; left: -54px; top: 22px; width: 60px; height: 30px; }
+.note-pinceau path { fill: none; stroke: var(--corail); stroke-width: 2.2; stroke-linecap: round; }
+
+/* ruban défilant */
+.ruban { background: var(--bleu); color: var(--creme); overflow: hidden; padding: 14px 0; transform: rotate(-1.2deg); margin: 10px -10px 0; box-shadow: 0 10px 0 -6px var(--corail); }
+.ruban-piste { display: flex; align-items: center; gap: 26px; width: max-content; animation: defile 38s linear infinite; }
+.ruban span { font-family: var(--serif); font-style: italic; font-size: 30px; white-space: nowrap; line-height: 1; }
+.ruban i { width: 18px; display: block; }
+.ruban i svg { width: 100%; display: block; }
+.ruban .plein { fill: var(--corail); }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* guirlande d'hibiscus */
+.guirlande { display: flex; justify-content: center; align-items: center; gap: 0; padding: 30px 16px; max-width: 700px; margin: 0 auto; }
+.guirlande .fleur { width: calc(86px * var(--t)); flex: none; animation: flotte 5s var(--d) ease-in-out infinite; }
+.guirlande .fleur svg { width: 100%; display: block; }
+.guirlande .feuille { width: 46px; flex: none; margin: 0 -8px; }
+.guirlande .feuille:nth-child(4n) { transform: rotate(160deg); }
+.guirlande .feuille path { fill: var(--bleu); stroke: var(--creme); stroke-width: 2; }
+.guirlande .fleur:nth-child(5) .plein, .guirlande .fleur:nth-child(5) circle { fill: var(--corail); }
+
+/* horloges */
+.horloges { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; max-width: 760px; margin: 0 auto; }
+.horloge-carte { text-align: center; background: var(--papier); padding: 26px 20px 22px; border-radius: 200px 200px 14px 14px; position: relative; }
+.horloge-carte.bleu { background: var(--bleu); color: var(--creme); }
+.horloge-carte > .mono { margin: 0 0 12px; color: var(--corail); }
+.cadran { width: min(190px, 100%); margin: 0 auto; }
+.cadran svg { width: 100%; display: block; }
+.c-bord { fill: none; stroke: currentColor; stroke-width: 3; }
+.c-ticks { stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.c-h { stroke: currentColor; stroke-width: 7; stroke-linecap: round; }
+.c-m { stroke: var(--corail); stroke-width: 4; stroke-linecap: round; }
+.c-centre { fill: var(--corail); }
+.c-ciel .plein, .lune { fill: var(--corail); }
+.c-ciel .creux { fill: var(--papier); }
+.bleu .c-ciel .creux { fill: var(--bleu); }
+.horloge-carte { color: var(--bleu); }
+.horloge-carte.bleu { color: var(--creme); }
+.ville { font-family: var(--serif); font-style: italic; font-size: 32px; margin: 10px 0 0; line-height: 1; }
+.heure { margin: 6px 0 0; opacity: .75; }
+.decalage { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--corail); }
+.decalage svg { width: 80px; }
+.decalage path { fill: none; stroke: var(--corail); stroke-width: 2.5; stroke-linecap: round; }
+
+/* lexique */
+.lexique { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; perspective: 900px; }
+.mot { border: none; background: none; padding: 0; cursor: pointer; aspect-ratio: 3 / 2; transform: rotate(var(--r)); font: inherit; color: inherit; }
+.mot-in { position: relative; display: block; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.3,1.3,.5,1); transform-style: preserve-3d; }
+.mot.retourne .mot-in { transform: rotateY(180deg); }
+.mot-face, .mot-dos { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; backface-visibility: hidden; border-radius: 10px; padding: 10px; }
+.mot-face { background: var(--papier); color: var(--bleu); border: 1.5px dashed var(--bleu); }
+.mot-dos { background: var(--bleu); color: var(--creme); transform: rotateY(180deg); }
+.mot.corail .mot-face { color: var(--corail); border-color: var(--corail); }
+.mot.corail .mot-dos { background: var(--corail); }
+.mot b { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(22px, 3vw, 30px); line-height: 1.05; text-align: center; }
+.mot .mono { font-size: 9px; opacity: .7; }
+.mot:hover:not(.retourne) .mot-in { transform: rotateY(12deg); }
+
+/* carte postale */
+.carte-postale { display: grid; grid-template-columns: 1fr 1fr; max-width: 980px; margin: 0 auto; gap: 26px; align-items: stretch; }
+.cp-recto, .cp-verso { background: var(--papier); padding: 16px; box-shadow: 0 1px 0 rgba(23,32,74,.08), 0 22px 40px -26px rgba(23,32,74,.45); position: relative; }
+.cp-recto { transform: rotate(-1.6deg); }
+.cp-verso { transform: rotate(1.2deg); display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; padding: 26px 22px; }
+.cp-verso::before { content: ""; position: absolute; left: 56%; top: 26px; bottom: 26px; border-left: 1.5px solid var(--bleu-pale); }
+#pointilles { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: var(--papier); opacity: 0; transition: opacity 1.2s; }
+#pointilles.pret { opacity: 1; }
+.cp-legende { position: absolute; left: 30px; bottom: 28px; background: var(--papier); color: var(--bleu); padding: 4px 8px; }
+.cp-message { font-family: var(--pinceau); font-size: 27px; line-height: 1.12; color: var(--encre); white-space: pre-line; margin: 0; }
+.cp-signe { font-family: var(--pinceau); font-size: 30px; color: var(--corail); margin: 12px 0 0; }
+.cp-adresse { display: flex; flex-direction: column; justify-content: flex-end; position: relative; padding-top: 110px; }
+.cp-timbre { position: absolute; top: 0; right: 0; width: 76px; transform: rotate(4deg); }
+.timbre.mini { --dent: 4px; padding: 5px; }
+.timbre.mini .timbre-num { font-size: 26px; }
+.timbre.mini .timbre-pays, .timbre.mini .timbre-mois { font-size: 6px; }
+.cp-cachet { position: absolute; top: 18px; right: 46px; width: 74px; height: 74px; border: 2px solid var(--encre); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 8px; opacity: .65; transform: rotate(-14deg); }
+.cp-cachet::after { content: ""; position: absolute; left: 60%; top: 30%; width: 90px; height: 30px; background: repeating-linear-gradient(transparent 0 6px, var(--encre) 6px 8px); opacity: .6; border-radius: 4px; }
+.cp-ligne { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--bleu); border-bottom: 1.5px solid var(--bleu-pale); margin: 0 0 8px; padding-bottom: 2px; }
+
+/* trajet de l'avion */
+.trajet-carte { position: relative; margin: -4px 0 16px; height: 86px; }
+.trajet-carte > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#arc-vol { fill: none; stroke: var(--bleu); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trajet-carte circle { fill: var(--corail); }
+.avion-mobile { position: absolute; width: 30px; height: 30px; transition: left 1s, top 1s; }
+.avion-mobile path { fill: var(--bleu); }
+.progression { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); margin: 0; color: var(--corail); font-size: 10px; white-space: nowrap; }
+
+/* cadeaux visibles par tous */
+.carte-cadeau { overflow: hidden; }
+.carte-cadeau.plein { background: var(--bleu); color: var(--creme); border-color: var(--bleu); }
+.carte-cadeau.plein h4 { color: var(--creme); }
+.carte-cadeau.plein li { border-color: rgba(244,236,220,.3); }
+.carte-cadeau.plein li.vide, .carte-cadeau.plein .par { color: rgba(244,236,220,.7); }
+.carte-cadeau.plein form input { background: rgba(244,236,220,.15); color: var(--creme); }
+.carte-cadeau.plein form input::placeholder { color: rgba(244,236,220,.6); }
+.carte-soleil { position: absolute; top: -34px; left: 50%; width: 70px; margin-left: -35px; animation: tourne 40s linear infinite; }
+.carte-soleil .plein { fill: var(--corail); } .carte-soleil .creux { fill: var(--papier); }
+.carte-cadeau.plein .carte-soleil .creux { fill: var(--bleu); }
+
+/* trio de palmiers du bas */
+.trio { display: flex; justify-content: center; align-items: flex-end; gap: 0; height: 220px; margin-bottom: -20px; }
+.trio svg { height: 100%; width: auto; margin: 0 -70px; }
+.trio .tronc, .trio .coco, .trio .nervure, .trio .foliole { fill: var(--encre); }
+.trio .anneau { stroke: var(--creme); }
+footer .mono { color: var(--gris); font-size: 10px; margin-top: 6px; }
+
+@media (max-width: 900px) {
+  .lexique { grid-template-columns: repeat(2, 1fr); }
+  .carte-postale { grid-template-columns: 1fr; max-width: 560px; }
+}
+@media (max-width: 560px) {
+  .horloges { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .decalage { grid-column: 1 / -1; grid-row: 2; flex-direction: row; justify-content: center; }
+  .horloge-carte { padding: 20px 12px 16px; }
+  .ville { font-size: 24px; }
+  .heure { font-size: 9px; }
+  .note-pinceau { left: auto; right: -6px; top: -40px; font-size: 28px; }
+  .note-pinceau svg { display: none; }
+  .badge { right: -8%; width: 30%; }
+  .st-hibiscus { left: -6%; }
+  .ruban span { font-size: 24px; }
+  .cp-verso { grid-template-columns: 1fr; }
+  .cp-verso::before { display: none; }
+  .cp-adresse { padding-top: 96px; }
+  .trio { height: 160px; }
+  .trio svg { margin: 0 -50px; }
 }

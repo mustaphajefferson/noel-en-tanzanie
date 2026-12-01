@@ -18,8 +18,8 @@
   $("[data-arrivee]").textContent = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: C.fuseau }).format(arrivee);
 
   // ---------- dessins ----------
-  $("#hero-palmier").innerHTML = D.palmier({ graine: 11, hauteur: 540, penche: 70, palmes: 12 });
-  $("#hero-palmier-2").innerHTML = D.palmier({ graine: 29, hauteur: 380, penche: -50, palmes: 10, taille: 0.8 });
+  $("#hero-palmier").innerHTML = D.palmier({ graine: 11, hauteur: 470, penche: 60 });
+  $("#hero-palmier-2").innerHTML = D.palmier({ graine: 29, hauteur: 330, penche: -45, taille: 0.85 });
   $("#hero-soleil").innerHTML = D.soleil({ graine: 4 });
   $$(".frise").forEach(el => el.innerHTML = D.vagues(3));
 
@@ -170,6 +170,16 @@
     $("[data-h]").textContent = String(Math.floor(s / 3600) % 24).padStart(2, "0");
     $("[data-m]").textContent = String(Math.floor(s / 60) % 60).padStart(2, "0");
     $("[data-s]").textContent = String(s % 60).padStart(2, "0");
+    const debut = Date.UTC(C.annee, 10, 30, 21); // 1er déc. minuit, heure de Dar
+    const prog = Math.min(1, Math.max(0, (Date.now() - debut) / (arrivee - debut)));
+    const arc = $("#arc-vol"), av = $("#avion-mobile");
+    if (arc && av && arc.getTotalLength) {
+      const L = arc.getTotalLength(), pt = arc.getPointAtLength(L * prog), pt2 = arc.getPointAtLength(Math.min(L, L * prog + 2));
+      const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI + 90;
+      av.style.left = (pt.x / 600 * 100) + "%"; av.style.top = (pt.y / 120 * 100) + "%";
+      av.style.transform = `translate(-50%, -50%) rotate(${ang}deg)`;
+      $("#progression").textContent = `${Math.round(prog * 100)} % du chemin`;
+    }
     $("[data-jrestant]").textContent = ms > 0 ? `J-${j + (s % 86400 ? 1 : 0)}` : "On est là";
   }
 
@@ -212,27 +222,22 @@
       S.ajouter("valise", { pour: +f.dataset.pour, texte: v, pris: false, par: moi ?? -1 });
     });
 
-    // cadeaux
-    if (moi === null) {
-      $("#cadeaux").innerHTML = `<p class="attente">Choisis d'abord qui tu es, juste au-dessus, pour ne pas voir tes propres surprises.</p>`;
-    } else {
-      const autres = C.personnes.map((p, i) => i).filter(i => i !== moi);
-      const toutes = tri(etat.cadeaux);
-      const cachees = toutes.filter(([, c]) => c.pour === moi).length;
-      $("#cadeaux").innerHTML = autres.map(i => {
-        const idees = toutes.filter(([, c]) => c.pour === i);
-        return `<div class="carte-cadeau">
-          <p class="mono">Pour</p><h4>${echap(C.personnes[i])}</h4>
-          <ul>${idees.map(([k, c]) => `<li><span>${echap(c.texte)}</span>${par(c.par)}<button class="suppr" data-k="${k}" aria-label="Supprimer">×</button></li>`).join("") || `<li class="vide">Aucune idée pour l'instant.</li>`}</ul>
-          <form data-pour="${i}"><input maxlength="140" placeholder="Une idée pour ${echap(C.personnes[i])}…" aria-label="Idée pour ${echap(C.personnes[i])}"><button aria-label="Ajouter">+</button></form>
-        </div>`;
-      }).join("") + `<div class="carte-cadeau secret"><span class="secret-soleil">${D.soleil({ graine: 13 })}</span><p class="gros">${cachees}</p><p>idée${cachees > 1 ? "s" : ""} cachée${cachees > 1 ? "s" : ""} pour toi</p></div>`;
-      $$("#cadeaux .suppr").forEach(b => b.onclick = () => S.supprimer("cadeaux", b.dataset.k));
-      $$("#cadeaux form").forEach(f => f.onsubmit = (e) => {
-        e.preventDefault(); const v = $("input", f).value.trim(); if (!v) return;
-        S.ajouter("cadeaux", { pour: +f.dataset.pour, texte: v, par: moi });
-      });
-    }
+    // cadeaux : une carte par personne, visible par tous
+    const toutes = tri(etat.cadeaux);
+    $("#cadeaux").innerHTML = C.personnes.map((p, i) => {
+      const idees = toutes.filter(([, c]) => c.pour === i);
+      return `<div class="carte-cadeau${i === 0 ? " plein" : ""}">
+        <span class="carte-soleil">${D.soleil({ graine: 13 + i })}</span>
+        <p class="mono">Pour</p><h4>${echap(p)}</h4>
+        <ul>${idees.map(([k, c]) => `<li><span>${echap(c.texte)}</span>${par(c.par)}<button class="suppr" data-k="${k}" aria-label="Supprimer">×</button></li>`).join("") || `<li class="vide">Aucune idée pour l'instant.</li>`}</ul>
+        <form data-pour="${i}"><input maxlength="140" placeholder="Une idée pour ${echap(p)}…" aria-label="Idée pour ${echap(p)}"><button aria-label="Ajouter">+</button></form>
+      </div>`;
+    }).join("");
+    $$("#cadeaux .suppr").forEach(b => b.onclick = () => S.supprimer("cadeaux", b.dataset.k));
+    $$("#cadeaux form").forEach(f => f.onsubmit = (e) => {
+      e.preventDefault(); const v = $("input", f).value.trim(); if (!v) return;
+      S.ajouter("cadeaux", { pour: +f.dataset.pour, texte: v, par: moi ?? -1 });
+    });
     $("#etat-sync").textContent = !S.partage ? "Listes enregistrées sur cet appareil seulement (bientôt partagées)"
       : S.erreur ? "Connexion perdue, réessaie dans un instant" : "Partagé en direct entre nous trois";
     $$("#valises .cadre-ondule").forEach(cadreOndule);
