@@ -2,22 +2,28 @@
 //  RÉGLAGES DU SITE : tout ce qu'il faut changer est ici
 // ============================================================
 window.CONFIG = {
-  // Comment on l'appelle sur le site
+  // Les trois personnes (pour la valise et les idées cadeaux)
+  // [À REMPLACER] par les vrais prénoms
+  personnes: ["Maman", "Prénom 1", "Prénom 2"],
   maman: "Maman",
-  // Signature des messages
-  enfants: "tes deux garçons",
+  signature: "Prénom 1 & Prénom 2",
 
-  // Le vol (heure de Paris). À REMPLACER par les vraies infos.
+  // Le vol. [À REMPLACER] par les vraies infos
   vol: {
-    depart: "2026-12-20T10:30:00+01:00",   // décollage
-    arrivee: "2026-12-20T22:45:00+03:00",  // atterrissage (heure de Tanzanie)
+    arrivee: "2026-12-20T22:45:00+03:00", // atterrissage, heure de Tanzanie
     de: "Paris",
     vers: "Dar es Salaam",
     numero: "XX 000",
   },
 
-  // Le calendrier débloque une case par jour, à minuit heure de Tanzanie
+  // Une case par jour, débloquée à minuit heure de Tanzanie
   fuseau: "Africa/Dar_es_Salaam",
   annee: 2026,
   nbCases: 24,
+
+  // Base partagée (valise + idées cadeaux).
+  // Laisser vide = chaque téléphone garde sa propre liste.
+  // Mettre l'adresse d'une Firebase Realtime Database, ex :
+  // "https://noel-tanzanie-default-rtdb.europe-west1.firebasedatabase.app"
+  base: "",
 };

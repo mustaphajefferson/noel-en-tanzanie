@@ -1,11 +1,13 @@
-# Noël en Tanzanie 🦒🎄
+# Noël sous les palmiers
 
-Un petit site cadeau pour Maman : calendrier de l'avent, compte à rebours jusqu'au vol, et nos listes (courses à ramener, idées cadeaux).
+Un site cadeau pour Maman : un calendrier de l'avent en timbres, le compte à rebours jusqu'à l'arrivée en Tanzanie, la valise partagée et les idées cadeaux.
 
-## Modifier le contenu
+En ligne : https://mustaphajefferson.github.io/noel-en-tanzanie/
 
-- `config.js` : prénoms, date et heure du vol.
-- `contenu.js` : le contenu de chaque case du calendrier (message, musique, photo, poème, animation).
+## Modifier
+
+- `config.js` : prénoms, vol, adresse de la base partagée.
+- `contenu.js` : le contenu de chaque jour (lettre, photo, musique, poème, pensée).
 - Les photos vont dans `assets/photos/`.
 
-Astuce : ajouter `?apercu` à la fin de l'adresse ouvre toutes les cases (pour vérifier sans attendre). À ne pas donner à Maman !
+Ajouter `?apercu` à l'adresse ouvre tous les jours, pour vérifier sans attendre. À ne pas donner à Maman !
